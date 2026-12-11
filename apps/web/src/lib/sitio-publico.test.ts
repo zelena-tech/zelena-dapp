@@ -491,7 +491,7 @@ describe("E1-10 · la landing en inglés (/, /comunidad, la demo y el manifiesto
   });
 
   it("los clientes de la home son los autorizados, cada círculo enlaza a su Instagram y abre aparte", () => {
-    expect(CLIENTES.map((c) => c.nombre)).toEqual(["Bloomshell", "Montoc", "Burbay"]);
+    expect(CLIENTES.map((c) => c.nombre)).toEqual(["Bloomshell", "Montoc"]);
     for (const c of CLIENTES) expect(c.instagram).toMatch(/^[a-z0-9_.]+$/);
     const bento = leer("app/_landing/home/HeroBento.tsx");
     expect(bento).toContain("href={`https://www.instagram.com/${cl.instagram}/`}");
@@ -705,7 +705,9 @@ describe("/entrar · el camino principal es la wallet propia; la del navegador a
  */
 // Tres clientes salieron de la lista el 2026-10-25: el founder autorizó mostrar su logo en la
 // home (CLIENTES en app/_landing/copy-home.ts).
+// 2026-12-11: uno de esos tres volvió a la lista (el founder lo quitó de los clientes públicos).
 const HUELLAS_NOMBRES_PRIVADOS: ReadonlySet<string> = new Set([
+  "eef361be4b662d571e7c44742a2449cf3c00a2f92c3fadf9488daacc062224d3",
   "05a39e5e50545963a87b2b2b8b69b0c1004fe12fe7d6651133d528bd6db5f475",
   "7530476f73a5e3be78b484df94bb8c3f030f9ad825e7567555e1cf7b2493450d",
   "845b0e4242fa32738120883aecd63c4baca45b8eef628896b7612a803a058544",
@@ -762,7 +764,7 @@ describe("sin nombres privados en lo público", () => {
   });
 
   it("ninguna huella de la lista aparece en los archivos públicos ni en los datos públicos", () => {
-    expect(HUELLAS_NOMBRES_PRIVADOS.size).toBe(8);
+    expect(HUELLAS_NOMBRES_PRIVADOS.size).toBe(9);
     // La landing en inglés entra entera (componentes, copy y estilos), y los datos que pinta.
     for (const r of [...archivosLanding(), "src/lib/landing-datos.ts", "src/lib/seo.ts"]) {
       expect(REVISAR_NOMBRES).toContain(r);

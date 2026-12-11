@@ -88,10 +88,13 @@ export const SERVICIOS: Servicio[] = [
 export const INTERES_A_LA_MEDIDA = "a-la-medida";
 /** ZELENA Social Listening: el segundo producto propio, al lado del WMS (founder, 2026-11-17). */
 export const INTERES_SOCIAL_LISTENING = "social-listening";
+/** ZELENA Agentes IA: el tercer producto propio (founder, 2026-12-11). */
+export const INTERES_AGENTES_IA = "agentes-ia";
 
 export const INTERESES: Array<{ slug: string; nombre: string }> = [
   { slug: "harmony", nombre: "Harmony · Incentivos por desempeño" },
   { slug: INTERES_SOCIAL_LISTENING, nombre: "ZELENA Social Listening" },
+  { slug: INTERES_AGENTES_IA, nombre: "ZELENA Agentes IA" },
   ...SERVICIOS.map(({ slug, nombre }) => ({ slug, nombre })),
   { slug: INTERES_A_LA_MEDIDA, nombre: "Desarrollo a la medida" },
   { slug: "otro", nombre: "Todavía no sé, quiero conversarlo" },

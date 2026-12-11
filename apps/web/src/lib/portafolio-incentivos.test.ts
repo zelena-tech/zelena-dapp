@@ -222,17 +222,17 @@ describe("ningún enlace al diseño oscuro viejo", () => {
   });
 });
 
-describe("portafolio · nueve líneas que llevan a un contacto real", () => {
-  it("dos productos propios, un programa de incentivos y seis servicios", () => {
+describe("portafolio · diez líneas que llevan a un contacto real", () => {
+  it("tres productos propios, un programa de incentivos y seis servicios", () => {
     const cuenta = (t: string) => LINEAS.filter((l) => l.tipo === t).length;
-    expect([cuenta("Producto"), cuenta("Programa"), cuenta("Servicio")]).toEqual([2, 1, 6]);
+    expect([cuenta("Producto"), cuenta("Programa"), cuenta("Servicio")]).toEqual([3, 1, 6]);
     expect(new Set(LINEAS.map((l) => l.id)).size).toBe(LINEAS.length);
   });
 
   // Pedido del founder (2026-11-17): el programa de incentivos va al lado del WMS.
   it("el WMS va primero y el programa de incentivos, a su lado; el filtro sigue ese orden", () => {
-    expect(LINEAS.slice(0, 3).map((l) => l.id)).toEqual(["wms", "incentivos", "social"]);
-    expect(LINEAS.slice(3).every((l) => l.tipo === "Servicio")).toBe(true);
+    expect(LINEAS.slice(0, 4).map((l) => l.id)).toEqual(["wms", "incentivos", "social", "agentes"]);
+    expect(LINEAS.slice(4).every((l) => l.tipo === "Servicio")).toBe(true);
     expect(PORTAFOLIO.filtros.map((f) => f.valor)).toEqual(["Todo", "Producto", "Programa", "Servicio"]);
   });
 
@@ -384,13 +384,14 @@ describe("portafolio · la historia y los clientes", () => {
   });
 
   it("los clientes son exactamente los autorizados para la home, con su Instagram", () => {
-    expect(CLIENTES.map((c) => c.nombre)).toEqual(["Bloomshell", "Montoc", "Burbay"]);
+    // 2026-12-11: el founder quitó un cliente de la lista pública.
+    expect(CLIENTES.map((c) => c.nombre)).toEqual(["Bloomshell", "Montoc"]);
     const seccion = leer("app/_landing/empresas/SeccionesPortafolio.tsx");
     expect(seccion).toContain('import { CLIENTES } from "../copy-home";');
     expect(seccion).toContain("href={`https://www.instagram.com/${c.instagram}/`}");
     expect(seccion).toContain('rel="noopener noreferrer"');
     // Ningún nombre de empresa escrito a mano en el copy del portafolio: salen de CLIENTES.
-    expect(leer("app/_landing/copy-portafolio.ts")).not.toMatch(/Bloomshell|Montoc|Burbay/);
+    expect(leer("app/_landing/copy-portafolio.ts")).not.toMatch(/Bloomshell|Montoc/);
   });
 
   it("lo que se afirma del impacto sale de lo que el sitio ya sostiene, sin cifras inventadas", () => {
@@ -430,10 +431,11 @@ describe("portafolio · la historia y los clientes", () => {
 describe("portafolio · ZELENA Social Listening", () => {
   const social = LINEAS.find((l) => l.id === "social");
 
-  it("es un producto, con su interés en el formulario y situaciones que lo recomiendan", () => {
+  it("es un producto, con su interés en el formulario y al menos una situación que lo recomienda", () => {
     expect(social).toMatchObject({ tipo: "Producto", nombre: "ZELENA Social Listening", interes: "social-listening" });
     expect(SLUGS_INTERES).toContain("social-listening");
-    expect(NECESIDADES.filter((n) => n.lineas.includes("social")).length).toBeGreaterThanOrEqual(2);
+    // Las píldoras tienen tope de 12 (2026-12-11, al entrar ZELENA Agentes IA): basta una.
+    expect(NECESIDADES.filter((n) => n.lineas.includes("social")).length).toBeGreaterThanOrEqual(1);
     expect(META_PORTAFOLIO.descripcion).toContain("ZELENA Social Listening");
   });
 
@@ -476,3 +478,26 @@ describe("la inicio es el portafolio", () => {
   });
 });
 
+
+/**
+ * Pedido del founder (2026-12-11): ZELENA Agentes IA entra como tercer producto propio.
+ * Dice solo lo que hace hoy (agente de ventas por WhatsApp, cotizaciones en borrador,
+ * traspaso a una persona, agentes internos por área): nada confirma solo y no se nombran
+ * los clientes ni el nombre del agente de cada uno.
+ */
+describe("portafolio · ZELENA Agentes IA", () => {
+  const agentes = LINEAS.find((l) => l.id === "agentes");
+
+  it("es un producto, con su interés en el formulario y una situación que lo recomienda", () => {
+    expect(agentes).toMatchObject({ tipo: "Producto", nombre: "ZELENA Agentes IA", interes: "agentes-ia" });
+    expect(SLUGS_INTERES).toContain("agentes-ia");
+    expect(NECESIDADES.some((n) => n.lineas.includes("agentes"))).toBe(true);
+  });
+
+  it("no promete que el agente decida solo, ni nombra clientes ni el agente de un cliente", () => {
+    const texto = JSON.stringify(agentes);
+    expect(texto).toContain("borrador");
+    expect(texto).toContain("Traspaso a una persona");
+    expect(texto).not.toMatch(/Lila|Montoc|Bloomshell|sin intervenci[oó]n humana|reemplaza a tu equipo|100 ?%/i);
+  });
+});

@@ -33,5 +33,4 @@ export const IMG = {
   /** Logos de clientes como foto de perfil (hero de la home): 320×320, a color; el CSS los recorta en círculo. */
   clienteBloomshell: { src: "/landing/clientes/bloomshell.png", width: 320, height: 320, pixel: false },
   clienteMontoc: { src: "/landing/clientes/montoc.png", width: 320, height: 320, pixel: false },
-  clienteBurbay: { src: "/landing/clientes/burbay.png", width: 320, height: 320, pixel: false },
 } as const satisfies Record<string, ImagenLanding>;

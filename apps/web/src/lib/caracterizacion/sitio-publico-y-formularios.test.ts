@@ -165,6 +165,7 @@ describe("flujo principal · /empresas/contacto → POST /api/empresas/contacto 
     expect(INTERESES.map((i) => i.slug)).toEqual([
       "harmony",
       "social-listening",
+      "agentes-ia",
       "gestion-ti",
       "odoo",
       "wms",

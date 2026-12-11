@@ -64,7 +64,6 @@ export const HERO = {
 export const CLIENTES = [
   { nombre: "Bloomshell", instagram: "bloomshell_cosmetics", logo: "clienteBloomshell" },
   { nombre: "Montoc", instagram: "montoccosmetictools", logo: "clienteMontoc" },
-  { nombre: "Burbay", instagram: "burbaybeauty", logo: "clienteBurbay" },
 ] as const;
 
 /** El bloque de clientes del hero: los años con empresas y un círculo por cliente. */

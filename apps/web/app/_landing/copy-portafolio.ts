@@ -19,7 +19,7 @@ import { ENLACES_EMPRESAS, contactoCon } from "./copy-empresas";
 export const META_PORTAFOLIO = {
   titulo: "Zelena · Tecnología para mejorar tu negocio",
   descripcion:
-    "Tecnología para mejorar tu negocio: dos productos propios (ZELENA WMS y ZELENA Social Listening), un programa de incentivos en dólares digitales y seis servicios, incluido el desarrollo a la medida.",
+    "Tecnología para mejorar tu negocio: tres productos propios (ZELENA WMS, ZELENA Social Listening y ZELENA Agentes IA), un programa de incentivos en dólares digitales y seis servicios, incluido el desarrollo a la medida.",
 } as const;
 
 export const HERO_PORTAFOLIO = {
@@ -31,7 +31,7 @@ export const HERO_PORTAFOLIO = {
     resaltado: "mejorar tu negocio.",
   },
   lead:
-    "Bodega, ERP, datos, nube, redes sociales e incentivos para tu equipo: la tecnología que usan las grandes empresas, a la medida del tamaño, el presupuesto y el ritmo de tu negocio.",
+    "Bodega, ERP, agentes de inteligencia artificial, datos, nube, redes sociales e incentivos para tu equipo: la tecnología que usan las grandes empresas, a la medida del tamaño, el presupuesto y el ritmo de tu negocio.",
   primario: { href: "#servicios", nombre: "Ver los servicios" },
   secundario: { href: ENLACES_EMPRESAS.contacto, nombre: "Hablemos" },
 } as const;
@@ -258,6 +258,36 @@ export const LINEAS: Linea[] = [
     interes: "social-listening",
   },
   {
+    id: "agentes",
+    tipo: "Producto",
+    icono: '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 16h5"/>',
+    nombre: "ZELENA Agentes IA",
+    corto: "Agentes que venden y operan contigo, las 24 horas: atienden a tus clientes y le quitan trabajo repetitivo a tu equipo.",
+    entrada:
+      "Agentes de inteligencia artificial conectados a tu ERP: uno atiende a tus clientes por WhatsApp y otros acompañan a cada área de tu equipo.",
+    que: "Agentes de inteligencia artificial desarrollados por ZELENA que trabajan con los datos de tu ERP: atienden clientes, consultan pedidos y envíos y arman cotizaciones, con una persona de tu equipo a cargo de las decisiones.",
+    para: "Empresas que venden por WhatsApp y equipos que pierden horas consultando el ERP, armando cotizaciones o preparando informes.",
+    resuelve:
+      "Clientes que esperan respuesta fuera de horario, asesoras respondiendo lo mismo todo el día, cotizaciones armadas a mano y un equipo que busca datos en el ERP en lugar de vender.",
+    incluye: [
+      "Agente de ventas por WhatsApp: responde, recomienda productos y consulta el estado de pedidos y envíos",
+      "Cotizaciones que llegan a tu ERP en borrador para que tu equipo las confirme",
+      "Traspaso a una persona de tu equipo cuando el caso lo necesita",
+      "Agentes internos por área: ventas, clientes, cartera y productos más vendidos, por chat o por voz",
+      "Conexión con tu ERP (Odoo) y con tu canal de WhatsApp",
+      "Tablero para evaluar las respuestas antes de cada cambio",
+    ],
+    beneficios:
+      "Respuesta a tus clientes a cualquier hora, menos trabajo repetitivo para tu equipo y más tiempo para vender y decidir.",
+    extra: {
+      etiqueta: "Tu equipo tiene el control",
+      texto: "Los agentes consultan con permisos limitados y no confirman nada solos: lo que llega a tu ERP queda en borrador hasta que alguien de tu equipo lo aprueba.",
+    },
+    modalidad: "Implementación + mensualidad",
+    soporte: "Lunes a viernes, 8:00 a 18:00",
+    interes: "agentes-ia",
+  },
+  {
     id: "odoo",
     tipo: "Servicio",
     icono: '<path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11l8-4.5M12 11v9M12 11L4 6.5"/>',
@@ -415,13 +445,13 @@ export const NECESIDADES: ReadonlyArray<{ texto: string; lineas: readonly string
   { texto: "Despachamos con errores", lineas: ["wms"] },
   { texto: "Todo vive en Excel", lineas: ["odoo", "data"] },
   { texto: "Facturación y contabilidad aparte", lineas: ["odoo"] },
-  { texto: "Informes hechos a mano", lineas: ["data"] },
+  { texto: "Informes hechos a mano", lineas: ["data", "agentes"] },
   { texto: "Todo depende de una persona", lineas: ["td"] },
   { texto: "Los sistemas se caen", lineas: ["cloud", "ti"] },
   { texto: "Nadie dirige la tecnología", lineas: ["ti"] },
   { texto: "Influenciadores medidos en Excel", lineas: ["social"] },
-  { texto: "No sabemos qué dicen de la marca", lineas: ["social", "data"] },
   { texto: "El equipo rota mucho", lineas: ["incentivos", "wms"] },
+  { texto: "Clientes sin respuesta en WhatsApp", lineas: ["agentes"] },
   { texto: "Una idea que nadie construye", lineas: ["medida"] },
 ];
 

@@ -146,6 +146,8 @@ const NOMBRES_VETADOS_SHA256: readonly string[] = [
   "0a0e2c9cfbcdf6a99bfa8ecfcddc3c4fc08ef8dd38593bd415ffd6fdc9ef328e",
   "be1fa38ce4386fe4d2594befbb852094adc5983bef8cb12c293b9a8396b64084",
   "9977fd2393f4540c15a8b17715e8eaa90254ec3f4bf422fe8e2926aa9938bf1c",
+  // 2026-12-11: un cliente vuelve a la lista (el founder lo quitó de los clientes públicos).
+  "5aee1132881efbf8c242dbc7ad8d7e1c8e8ddeb6063115ffb04a21da880397e4",
   // A8: una venture más y las personas del equipo (también como `pending:<slug>`).
   "6e0deba30a8752d8b719a43b2f6bda109a8e553604c7a57cac47a8f0b7e5b69c",
   "982827a93beab47491b99fdea9c4e0ab843841a77e9b830ecbf0f043c7a150f4",
